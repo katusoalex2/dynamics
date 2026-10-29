@@ -45,14 +45,14 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
           <Link
             href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-hover)] text-white font-semibold rounded-none transition-all duration-300 gap-2 shadow-lg shadow-blue-900/20 hover:shadow-xl hover:-translate-y-0.5 text-sm sm:text-base"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-hover)] text-white font-semibold rounded-xl transition-all duration-300 gap-2 shadow-lg shadow-blue-900/20 hover:shadow-xl hover:-translate-y-0.5 text-sm sm:text-base"
           >
             Start Conversation
             <ArrowRight size={17} />
           </Link>
           <Link
             href="/partnerships"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-white border border-[var(--color-brand-border)] text-[var(--color-brand-text)] hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)]/50 font-semibold rounded-none transition-all duration-300 gap-2 text-sm sm:text-base shadow-xs hover:-translate-y-0.5"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-white border border-[var(--color-brand-border)] text-[var(--color-brand-text)] hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)]/50 font-semibold rounded-xl transition-all duration-300 gap-2 text-sm sm:text-base shadow-xs hover:-translate-y-0.5"
           >
             View Partnerships
           </Link>
@@ -100,7 +100,9 @@ export default function Footer() {
                 >
                   info.lunadynamics@gmail.com
                 </a>
-              
+                <p className="text-xs text-[var(--color-brand-text-muted)] mt-1">
+                  Mon–Fri • 8:00 AM – 5:00 PM
+                </p>
               </div>
             </div>
 
@@ -114,7 +116,7 @@ export default function Footer() {
                   Headquarters
                 </p>
                 <p className="text-sm font-semibold text-[var(--color-brand-text)]">
-                  Thika Road
+                  Thika Road, Kenyatta University
                 </p>
                 <p className="text-xs text-[var(--color-brand-text-muted)] mt-1">
                   Nairobi, Kenya

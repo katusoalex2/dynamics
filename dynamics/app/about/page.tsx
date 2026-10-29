@@ -8,14 +8,14 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      
+
       <main className="flex-grow pt-32 pb-24">
         {/* Page Header */}
         <section className="container-custom mb-24">
           <ScrollReveal type="up" className="max-w-4xl">
             <h1 className="text-h1 mb-6">About Luna Dynamics</h1>
             <p className="text-xl md:text-2xl text-[var(--color-brand-text)] leading-relaxed font-medium">
-              To locally engineer globally competitive solutions for Africa’s hardest challenges.
+              To locally engineer globally competitive solutions for Africa&apos;s hardest challenges.
             </p>
           </ScrollReveal>
         </section>
@@ -28,19 +28,19 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-brand-bg)] to-transparent"></div>
                 {/* Placeholder for real team/facility image */}
                 <div className="absolute inset-0 flex items-center justify-center p-12">
-                   <div className="relative w-full h-full max-w-sm max-h-48 drop-shadow-2xl hover:scale-105 transition-transform duration-700">
-                      <Image 
-                        src="/logos/LUNA_DYNAMICS_LOGO.png" 
-                        alt="Luna Dynamics Logo"
-                        fill
-                        sizes="(max-width: 768px) 100vw, 400px"
-                        className="object-contain"
-                      />
-                   </div>
+                  <div className="relative w-full h-full max-w-sm max-h-48 drop-shadow-2xl hover:scale-105 transition-transform duration-700">
+                    <Image
+                      src="/logos/LUNA_DYNAMICS_LOGO.png"
+                      alt="Luna Dynamics Logo"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-contain"
+                    />
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
-            
+
             <ScrollReveal type="up" delay={200}>
               <h2 className="text-h2 mb-6">Our Story</h2>
               <div className="space-y-6 text-[var(--color-brand-text-muted)]">
@@ -76,9 +76,9 @@ export default function AboutPage() {
               ].map((val, i) => (
                 <ScrollReveal key={i} type="up" delay={i * 100}>
                   <div className="card-base p-8 h-full bg-[var(--color-brand-bg)] border-[var(--color-brand-border)] hover:border-[var(--color-brand-blue)] transition-colors group">
-                     <div className="w-12 h-12 rounded-lg bg-[var(--color-brand-surface-inset)] flex items-center justify-center mb-6 font-mono text-[var(--color-brand-blue)] text-xl group-hover:scale-110 transition-transform">0{i+1}</div>
-                     <h3 className="text-xl font-bold mb-4">{val.title}</h3>
-                     <p className="text-[var(--color-brand-text-muted)] text-sm">{val.desc}</p>
+                    <div className="w-12 h-12 rounded-lg bg-[var(--color-brand-surface-inset)] flex items-center justify-center mb-6 font-mono text-[var(--color-brand-blue)] text-xl group-hover:scale-110 transition-transform">0{i + 1}</div>
+                    <h3 className="text-xl font-bold mb-4">{val.title}</h3>
+                    <p className="text-[var(--color-brand-text-muted)] text-sm">{val.desc}</p>
                   </div>
                 </ScrollReveal>
               ))}
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
         <CTABand />
       </main>
-      
+
       <Footer />
     </>
   );
