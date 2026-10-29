@@ -14,8 +14,8 @@ export default function AboutPage() {
         <section className="container-custom mb-24">
           <ScrollReveal type="up" className="max-w-4xl">
             <h1 className="text-h1 mb-6">About Luna Dynamics</h1>
-            <p className="text-xl text-[var(--color-brand-text-muted)] leading-relaxed">
-              We are an African engineering, manufacturing, and technology company born from the belief that the continent's hardest challenges require locally engineered, globally competitive solutions.
+            <p className="text-xl md:text-2xl text-[var(--color-brand-text)] leading-relaxed font-medium">
+              To locally engineer globally competitive solutions for Africa’s hardest challenges.
             </p>
           </ScrollReveal>
         </section>
@@ -51,7 +51,7 @@ export default function AboutPage() {
                   We are engineers, researchers, and builders. From advanced UAVs for logistics to resilient microgrids for rural electrification, our focus is on creating physical infrastructure and technologies that empower communities and drive economic growth.
                 </p>
                 <p>
-                  Today, we operate across four core pillars—Aerospace, Energy, Manufacturing, and Research—working seamlessly together to design, prototype, and scale the future of African engineering.
+                  Today, we operate across four core pillars Aerospace, Energy, Manufacturing and Research working seamlessly together to design, prototype, and scale the future of African engineering.
                 </p>
               </div>
             </ScrollReveal>

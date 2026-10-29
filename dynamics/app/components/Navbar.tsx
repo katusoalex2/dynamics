@@ -45,58 +45,69 @@ interface NavbarProps {
   heroMode?: boolean;
 }
 
+type DropdownType = "solutions" | "resources" | null;
+
 export default function Navbar({ heroMode = false }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<DropdownType>(null);
   const pathname = usePathname();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setMegaOpen(false);
+    setActiveDropdown(null);
   }, [pathname]);
 
-  const openMega = () => {
+  const openDropdown = (type: DropdownType) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMegaOpen(true);
+    setActiveDropdown(type);
+  };
+
+  const closeDropdownImmediately = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setActiveDropdown(null);
   };
 
   const scheduledClose = () => {
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 180);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 160);
   };
 
-  const navLinkClass = heroMode
-    ? "text-sm font-semibold text-white/90 hover:text-white transition-colors nav-link-underline"
-    : "text-sm font-semibold text-[var(--color-brand-text-muted)] hover:text-[var(--color-brand-blue)] transition-colors nav-link-underline";
+  // Highly readable, prominent navigation font on constant white navbar
+  const navLinkClass =
+    "text-[15px] lg:text-base font-semibold text-slate-800 hover:text-[var(--color-brand-blue)] transition-colors nav-link-underline tracking-normal";
 
   return (
     <>
       {/* ═══════════════════════════════════════════
-          MAIN NAV — hero overlay OR sticky white bar
+          MAIN NAV — Constant White Bar / Tab
       ═══════════════════════════════════════════ */}
       <nav
         ref={navRef}
-        className={heroMode ? "hero-nav" : "site-navbar"}
+        className="site-navbar bg-white shadow-xs"
         aria-label="Main navigation"
         onMouseLeave={scheduledClose}
       >
         <div
           className="container-custom flex items-center justify-between"
-          style={{ minHeight: heroMode ? undefined : 72 }}
+          style={{ minHeight: 74 }}
         >
           {/* Logo */}
           <Link
             href="/"
+            onMouseEnter={closeDropdownImmediately}
             className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-blue)] rounded-md"
           >
-            <div className="relative w-24 h-12 flex items-center justify-center">
+            <div className="relative w-28 h-12 flex items-center justify-center">
               <Image
-                src="/logos/LUNA_DYNAMICS_LOGO.png"
+                src="/logos/DYNAMICS_LOGO.png"
                 alt="Luna Dynamics Logo"
                 fill
                 sizes="(max-width: 768px) 100vw, 200px"
-                className={`object-contain ${heroMode ? "brightness-200" : ""}`}
+                className="object-contain"
                 priority
               />
             </div>
@@ -104,43 +115,105 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-8">
-            {/* Solutions — hover triggers mega-menu */}
-            <button
-              className={`${navLinkClass} flex items-center gap-1 bg-transparent border-0 cursor-pointer`}
-              onMouseEnter={openMega}
-              onClick={() => setMegaOpen((v) => !v)}
-              aria-expanded={megaOpen}
-              aria-haspopup="true"
+            {/* Solutions — hover triggers mega-menu exclusively */}
+            <div
+              className="relative py-2"
+              onMouseEnter={() => openDropdown("solutions")}
+              onMouseLeave={scheduledClose}
             >
-              Solutions
-              <ChevronDown
-                size={15}
-                className={`transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-
-            {/* Resources — dropdown */}
-            <div className="relative group">
               <button
-                className={`${navLinkClass} flex items-center gap-1 bg-transparent border-0 cursor-pointer`}
+                className={`${navLinkClass} flex items-center gap-1.5 bg-transparent border-0 cursor-pointer`}
+                onClick={() =>
+                  setActiveDropdown(activeDropdown === "solutions" ? null : "solutions")
+                }
+                aria-expanded={activeDropdown === "solutions"}
+                aria-haspopup="true"
+              >
+                Solutions
+                <ChevronDown
+                  size={16}
+                  className={`transition-transform duration-300 ${
+                    activeDropdown === "solutions" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+            </div>
+
+            {/* Resources — dropdown exclusively */}
+            <div
+              className="relative py-2"
+              onMouseEnter={() => openDropdown("resources")}
+              onMouseLeave={scheduledClose}
+            >
+              <button
+                className={`${navLinkClass} flex items-center gap-1.5 bg-transparent border-0 cursor-pointer`}
+                onClick={() =>
+                  setActiveDropdown(activeDropdown === "resources" ? null : "resources")
+                }
+                aria-expanded={activeDropdown === "resources"}
                 aria-haspopup="true"
               >
                 Resources
-                <ChevronDown size={15} className="transition-transform duration-300 group-hover:rotate-180" />
+                <ChevronDown
+                  size={16}
+                  className={`transition-transform duration-300 ${
+                    activeDropdown === "resources" ? "rotate-180" : ""
+                  }`}
+                />
               </button>
-              <div className="absolute top-full left-0 mt-2 w-48 rounded-xl bg-white/90 backdrop-blur-xl border border-white/20 shadow-2xl opacity-0 translate-y-4 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 p-2">
-                <Link href="/services" className="block px-4 py-2.5 text-sm font-semibold text-[var(--color-brand-text)] hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)] rounded-lg transition-colors">Services</Link>
-                <Link href="/projects" className="block px-4 py-2.5 text-sm font-semibold text-[var(--color-brand-text)] hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)] rounded-lg transition-colors">Projects</Link>
+
+              <div
+                className={`absolute top-full left-0 mt-1 w-52 rounded-xl bg-white border border-gray-150 shadow-xl transition-all duration-200 p-2 z-50 ${
+                  activeDropdown === "resources"
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 translate-y-2 pointer-events-none"
+                }`}
+                onMouseEnter={() => openDropdown("resources")}
+                onMouseLeave={scheduledClose}
+              >
+                <Link
+                  href="/services"
+                  onClick={closeDropdownImmediately}
+                  className="block px-4 py-2.5 text-[15px] font-semibold text-slate-800 hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)] rounded-lg transition-colors"
+                >
+                  Services
+                </Link>
+                <Link
+                  href="/projects"
+                  onClick={closeDropdownImmediately}
+                  className="block px-4 py-2.5 text-[15px] font-semibold text-slate-800 hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)] rounded-lg transition-colors"
+                >
+                  Projects
+                </Link>
               </div>
             </div>
 
-            <Link href="/about" className={navLinkClass}>About</Link>
-            <Link href="/news" className={navLinkClass}>News</Link>
-            <Link href="/careers" className={navLinkClass}>Careers</Link>
+            <Link
+              href="/about"
+              className={navLinkClass}
+              onMouseEnter={closeDropdownImmediately}
+            >
+              About
+            </Link>
+            <Link
+              href="/news"
+              className={navLinkClass}
+              onMouseEnter={closeDropdownImmediately}
+            >
+              News
+            </Link>
+            <Link
+              href="/careers"
+              className={navLinkClass}
+              onMouseEnter={closeDropdownImmediately}
+            >
+              Careers
+            </Link>
 
             <Link
               href="/auth/login"
-              className={heroMode ? "btn-white py-2 px-5 text-sm" : "btn-primary py-2 px-5 text-sm"}
+              onMouseEnter={closeDropdownImmediately}
+              className="btn-primary py-2.5 px-6 text-[15px] font-semibold rounded-none shadow-sm"
             >
               Get Started
             </Link>
@@ -148,9 +221,7 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
 
           {/* Mobile hamburger */}
           <button
-            className={`md:hidden p-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-blue)] ${
-              heroMode ? "text-white" : "text-[var(--color-brand-text)]"
-            }`}
+            className="md:hidden p-2 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-blue)] text-[var(--color-brand-text)]"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
@@ -163,10 +234,10 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
             MEGA MENU DROPDOWN
         ══════════════════════════════════════ */}
         <div
-          className={`mega-dropdown ${megaOpen ? "open" : ""}`}
-          onMouseEnter={openMega}
+          className={`mega-dropdown ${activeDropdown === "solutions" ? "open" : ""}`}
+          onMouseEnter={() => openDropdown("solutions")}
           onMouseLeave={scheduledClose}
-          aria-hidden={!megaOpen}
+          aria-hidden={activeDropdown !== "solutions"}
         >
           <div className="mega-glass-panel max-w-5xl">
             {/* Header */}
@@ -177,7 +248,7 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
               <Link
                 href="/solutions"
                 className="text-xs font-semibold text-[var(--color-brand-blue)] hover:underline"
-                onClick={() => setMegaOpen(false)}
+                onClick={closeDropdownImmediately}
               >
                 View all →
               </Link>
@@ -190,7 +261,7 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
                   key={s.title}
                   href={s.href}
                   className="solutions-card group"
-                  onClick={() => setMegaOpen(false)}
+                  onClick={closeDropdownImmediately}
                 >
                   {/* Icon */}
                   <div className={`icon-wrap bg-gradient-to-br ${s.color} mb-3`}>
@@ -219,12 +290,12 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
             {/* Bottom strip */}
             <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
               <p className="text-xs text-[var(--color-brand-text-muted)]">
-                Engineering Africa&apos;s next generation of solutions.
+                Engineering Africa&apos;s Hardest Challanges.
               </p>
               <Link
                 href="/solutions"
-                className="btn-primary py-2 px-5 text-xs"
-                onClick={() => setMegaOpen(false)}
+                className="btn-primary py-2 px-5 text-xs rounded-none"
+                onClick={closeDropdownImmediately}
               >
                 View All Solutions
               </Link>
@@ -255,7 +326,7 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
           </Link>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="text-[var(--color-brand-text)] p-2 rounded-md"
+            className="text-[var(--color-brand-text)] p-2 rounded-none"
             aria-label="Close menu"
           >
             <X size={24} />
@@ -309,7 +380,7 @@ export default function Navbar({ heroMode = false }: NavbarProps) {
         <div className="sticky bottom-0 bg-white pt-4 pb-8">
           <Link
             href="/auth/login"
-            className="btn-primary w-full py-4 text-center justify-center text-base rounded-xl"
+            className="btn-primary w-full py-4 text-center justify-center text-base rounded-none"
             onClick={() => setMobileMenuOpen(false)}
           >
             Get Started

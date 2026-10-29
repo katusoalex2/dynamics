@@ -12,18 +12,14 @@ export interface INewsArticle extends Document {
   author?: mongoose.Types.ObjectId;
 }
 
+// News article schema for Luna Dynamics
 const newsArticleSchema = new Schema<INewsArticle>(
   {
     title: { type: String, required: true },
     slug: { type: String, required: true, unique: true },
-    excerpt: { type: String, required: true },
-    content: { type: String, required: true },
-    category: {
-      type: String,
-      required: true,
-      enum: ['Aerospace', 'Energy', 'Engineering', 'Research', 'Company', 'Partnership'],
-      default: 'Company',
-    },
+    excerpt: { type: String, default: '' },
+    content: { type: String, default: '' },
+    category: { type: String, default: 'Company' },
     imageUrl: { type: String },
     isPublished: { type: Boolean, default: false },
     publishedAt: { type: Date },

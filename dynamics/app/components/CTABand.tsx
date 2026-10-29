@@ -30,7 +30,7 @@ export default function CTABand() {
   };
 
   return (
-    <section className="relative overflow-hidden py-28 section-blue">
+    <section className="relative overflow-hidden py-10 md:py-12 section-blue">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-10">
         <div
@@ -43,17 +43,17 @@ export default function CTABand() {
       </div>
 
       {/* Glow blobs */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[40vw] h-[40vh] bg-white/10 blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[30vw] h-[30vh] bg-[var(--color-brand-red)]/20 blur-[80px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[35vw] h-[25vh] bg-white/10 blur-[80px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[25vw] h-[20vh] bg-[var(--color-brand-red)]/20 blur-[60px] rounded-full pointer-events-none" />
 
       <div className="container-custom relative z-10">
         <ScrollReveal type="up" className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white leading-tight mb-6">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white leading-tight mb-2">
             Stay Ahead of the Curve
           </h2>
 
-          <p className="text-xl text-white/80 mb-10 max-w-xl mx-auto leading-relaxed">
-            Subscribe to our newsletter for the latest insights on African engineering, infrastructure, and technology innovation.
+          <p className="text-base md:text-lg text-white/85 mb-6 max-w-xl mx-auto leading-relaxed">
+            Subscribe to our newsletter for the latest insights on African engineering, infrastructure and technology innovation.
           </p>
 
           <form 
@@ -66,20 +66,20 @@ export default function CTABand() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full sm:flex-1 px-6 py-4  bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-white/50 focus:bg-white/20 transition-all"
+              className="w-full sm:flex-1 px-5 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/60 focus:outline-none focus:border-white/50 focus:bg-white/20 transition-all text-sm"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#0A194A] hover:bg-[#071138] text-white font-semibold transition-all duration-300 gap-2 shadow-xl hover:shadow-2xl shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 bg-[var(--color-brand-red)] hover:bg-[var(--color-brand-red-deep)] text-white font-semibold transition-all duration-300 gap-2 shadow-lg shadow-red-950/30 shrink-0 rounded-none disabled:opacity-60 disabled:cursor-not-allowed text-sm"
             >
-              <Mail size={18} />
+              <Mail size={16} />
               {loading ? "Subscribing..." : "Subscribe"}
             </button>
           </form>
 
           {/* Trust signals */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-white/60 text-sm">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-6 text-white/65 text-xs sm:text-sm">
             {["African-owned & operated", "Cross-sector expertise", "Partnership-first approach"].map(
               (item) => (
                 <span key={item} className="flex items-center gap-2">

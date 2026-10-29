@@ -60,10 +60,13 @@ export default function Home() {
 
   return (
     <>
+      {/* ── Sticky Constant White Navbar ── */}
+      <Navbar />
+
       {/* ════════════════════════════════════════════
-          HERO — full-screen with embedded nav overlay
+          HERO — full-screen section with dynamic slides
       ════════════════════════════════════════════ */}
-      <section className="relative h-screen w-full overflow-hidden flex flex-col">
+      <section className="relative min-h-[calc(100vh-74px)] w-full overflow-hidden flex flex-col justify-center">
         {/* Background image panels (crossfade) */}
         {HERO_SLIDES.map((slide, index) => (
           <div
@@ -77,11 +80,8 @@ export default function Home() {
         {/* Gradient overlay for readability */}
         <div className="hero-overlay" />
 
-        {/* ── Navbar embedded inside hero (absolute overlay) ── */}
-        <Navbar heroMode={true} />
-
         {/* ── Hero content ── */}
-        <div className="relative z-10 flex-grow flex flex-col justify-center pt-32 pb-20 md:pb-28">
+        <div className="relative z-10 flex-grow flex flex-col justify-center py-20 md:py-28">
           <div className="container-custom w-full">
 
 
@@ -150,12 +150,10 @@ export default function Home() {
 
           <div className="container-custom relative z-10">
             <ScrollReveal type="up" className="max-w-5xl mx-auto text-center">
-
+             
 
               <p className="text-3xl md:text-5xl leading-tight font-display font-semibold text-[var(--color-brand-text)] mt-4">
-                We are an African engineering, manufacturing, and technology company committed to building{" "}
-                <span className="text-gradient-blue">infrastructure and technologies</span>{" "}
-                that elevate the continent on the global stage.
+                We are an African engineering, manufacturing, and technology company committed to building infrastructure and technologies that elevate the continent on the global stage.
               </p>
 
               <div className="mt-10 grid grid-cols-2 sm:flex sm:flex-row gap-3 w-full max-w-sm mx-auto sm:max-w-none sm:justify-center items-center">

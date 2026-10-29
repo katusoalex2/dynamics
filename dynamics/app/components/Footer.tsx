@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
 
 const FOOTER_NAV = [
   { name: "About", href: "/about" },
@@ -17,37 +17,111 @@ const FOOTER_LEGAL = [
 ];
 
 const SOCIAL = [
-  { name: "LinkedIn", href: "#" },
-  { name: "Twitter / X", href: "#" },
+  { name: "LinkedIn", href: "http://linkedin.com/company/lunadynamics" },
+  { name: "Instagram", href: "https://instagram.com/luna_dynamics?xtok=ZXdsdHh1NmVmbTJy" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="flex flex-col items-center gap-14 pt-28 lg:pt-32 pb-10 bg-white border-t border-[var(--color-brand-border)] overflow-hidden">
-      {/* CTA headline block */}
-      <div className="container space-y-4 text-center max-w-3xl px-4">
-        <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight text-[var(--color-brand-text)]">
+    <footer className="flex flex-col items-center gap-14 pt-20 lg:pt-24 pb-12 bg-white border-t border-[var(--color-brand-border)] overflow-hidden">
+      {/* ══════════════════════════════════════════════════════
+          EXECUTIVE CTA & CONTACT SECTION (Clean White Background)
+      ══════════════════════════════════════════════════════ */}
+      <div className="container-custom px-4 md:px-8 max-w-4xl mx-auto text-center">
+        {/* Main Headline */}
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-[var(--color-brand-text)] leading-[1.15] mb-4">
           Ready to build Africa&apos;s{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-brand-blue)] to-blue-400">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-brand-blue)] via-blue-600 to-blue-400">
             next generation?
           </span>
         </h2>
-        <p className="text-[var(--color-brand-text-muted)] mx-auto max-w-xl leading-relaxed">
+
+        {/* Subtitle */}
+        <p className="text-[var(--color-brand-text-muted)] text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
           Partner with Luna Dynamics to co-develop, invest in, and deploy engineering solutions that shape the continent&apos;s industrial future.
         </p>
-        <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3 mt-6 w-full max-w-sm sm:max-w-none sm:justify-center items-center">
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center px-2 xs:px-4 sm:px-7 py-3.5 bg-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-hover)] text-white font-semibold transition-all duration-300 gap-2 shadow-md text-xs xs:text-sm sm:text-base text-center"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-hover)] text-white font-semibold rounded-none transition-all duration-300 gap-2 shadow-lg shadow-blue-900/20 hover:shadow-xl hover:-translate-y-0.5 text-sm sm:text-base"
           >
             Start Conversation
+            <ArrowRight size={17} />
           </Link>
           <Link
             href="/partnerships"
-            className="inline-flex items-center justify-center px-2 xs:px-4 sm:px-7 py-3.5 border border-[var(--color-brand-border)] text-[var(--color-brand-text)] font-semibold hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] transition-all duration-300 gap-2 text-xs xs:text-sm sm:text-base text-center"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-white border border-[var(--color-brand-border)] text-[var(--color-brand-text)] hover:border-[var(--color-brand-blue)] hover:text-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-pale)]/50 font-semibold rounded-none transition-all duration-300 gap-2 text-sm sm:text-base shadow-xs hover:-translate-y-0.5"
           >
             View Partnerships
           </Link>
+        </div>
+
+        {/* Professional Contact Cards Below Buttons */}
+        <div className="pt-8 border-t border-[var(--color-brand-border-light)]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 text-left">
+            {/* Phone Card */}
+            <div className="group p-5 rounded-2xl bg-white border border-[var(--color-brand-border)] hover:border-[var(--color-brand-blue)]/60 hover:shadow-md transition-all duration-300 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[var(--color-brand-blue-pale)] text-[var(--color-brand-blue)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <Phone size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--color-brand-text-light)] mb-1">
+                  Direct Lines
+                </p>
+                <a
+                  href="tel:+254712457453"
+                  className="block text-sm font-semibold text-[var(--color-brand-text)] hover:text-[var(--color-brand-blue)] transition-colors truncate"
+                >
+                  +254 712 457453
+                </a>
+                <a
+                  href="tel:+254797344147"
+                  className="block text-sm font-semibold text-[var(--color-brand-text)] hover:text-[var(--color-brand-blue)] transition-colors truncate"
+                >
+                  +254 797 344 147
+                </a>
+              </div>
+            </div>
+
+            {/* Email Card */}
+            <div className="group p-5 rounded-2xl bg-white border border-[var(--color-brand-border)] hover:border-[var(--color-brand-blue)]/60 hover:shadow-md transition-all duration-300 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[var(--color-brand-blue-pale)] text-[var(--color-brand-blue)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <Mail size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--color-brand-text-light)] mb-1">
+                  Email Inquiries
+                </p>
+                <a
+                  href="mailto:info.lunadynamics@gmail.com"
+                  className="block text-sm font-semibold text-[var(--color-brand-text)] hover:text-[var(--color-brand-blue)] transition-colors break-all"
+                >
+                  info.lunadynamics@gmail.com
+                </a>
+              
+              </div>
+            </div>
+
+            {/* Location Card */}
+            <div className="group p-5 rounded-2xl bg-white border border-[var(--color-brand-border)] hover:border-red-300 hover:shadow-md transition-all duration-300 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-red-50 text-[var(--color-brand-red)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <MapPin size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--color-brand-text-light)] mb-1">
+                  Headquarters
+                </p>
+                <p className="text-sm font-semibold text-[var(--color-brand-text)]">
+                  Thika Road
+                </p>
+                <p className="text-xs text-[var(--color-brand-text-muted)] mt-1">
+                  Nairobi, Kenya
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -68,6 +142,8 @@ export default function Footer() {
             <li key={item.name}>
               <Link
                 href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-0.5 text-sm font-medium text-[var(--color-brand-text-muted)] hover:text-[var(--color-brand-blue)] transition-colors"
               >
                 {item.name} <ArrowUpRight className="w-3.5 h-3.5" />

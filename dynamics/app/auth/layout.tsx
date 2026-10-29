@@ -87,7 +87,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <div className="relative z-10 flex-1 flex flex-col justify-center pr-8 pb-16">
               <h1 className="font-display font-bold text-white text-4xl md:text-5xl mb-6 leading-tight tracking-tight">
                 Engineering Africa&apos;s <br/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">Next Generation</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">Hardest Challanges</span>
               </h1>
               <p className="text-white/70 max-w-md text-lg leading-relaxed">
                 Welcome to Luna Dynamics. Sign in to access your tools, project dashboards and secure communications.

@@ -116,7 +116,7 @@ export default function SolutionsHubClient() {
           <Image src={active.image} alt={active.headline} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-all duration-500" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute bottom-5 left-5">
-            <span className="px-4 py-2  text-white text-sm font-semibold backdrop-blur-md border border-white/20" style={{ background: `${active.color}CC` }}>
+            <span className="px-4 py-2 text-white text-sm font-semibold backdrop-blur-md border border-white/20" style={{ background: `${active.color}CC` }}>
               {active.tag}
             </span>
           </div>

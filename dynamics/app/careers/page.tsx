@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTABand from "../components/CTABand";
 import ScrollReveal from "../components/ScrollReveal";
-import { ArrowRight, MapPin, Briefcase, Rocket, Send, CheckCircle } from "lucide-react";
+import { ArrowRight, MapPin, Briefcase, Rocket } from "lucide-react";
 import { apiFetch } from "../../lib/api";
 
 interface Career {
@@ -20,26 +20,6 @@ interface Career {
 export default function CareersPage() {
   const [careers, setCareers] = useState<Career[]>([]);
   const [loading, setLoading] = useState(true);
-  const [subEmail, setSubEmail] = useState("");
-  const [subDone, setSubDone] = useState(false);
-  const [subLoading, setSubLoading] = useState(false);
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!subEmail) return;
-    setSubLoading(true);
-    try {
-      await apiFetch("/api/newsletter/subscribe", {
-        method: "POST",
-        body: JSON.stringify({ email: subEmail }),
-      });
-    } catch {
-      // best-effort
-    } finally {
-      setSubDone(true);
-      setSubLoading(false);
-    }
-  };
 
   useEffect(() => {
     apiFetch<{ careers: Career[] }>("/api/careers")
@@ -82,7 +62,7 @@ export default function CareersPage() {
           ) : careers.length === 0 ? (
             <ScrollReveal type="up">
               <div className="bg-white rounded-3xl p-12 shadow-xl shadow-blue-900/5 border border-[var(--color-brand-border)]">
-                <div className="text-center mb-10">
+                <div className="text-center">
                   <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Rocket size={30} className="text-blue-500" />
                   </div>
@@ -92,38 +72,6 @@ export default function CareersPage() {
                   <p className="text-[var(--color-brand-text-muted)] text-lg max-w-lg mx-auto leading-relaxed">
                     We&apos;re not actively hiring at this exact moment, but we are always on the lookout for visionary talent.
                   </p>
-                </div>
-
-                {/* Newsletter subscribe strip */}
-                <div className="border-t border-[var(--color-brand-border)] pt-10">
-                  <div className="max-w-md mx-auto text-center">
-                    <p className="font-semibold text-[var(--color-brand-text)] mb-1">Get notified when we hire</p>
-                    <p className="text-sm text-[var(--color-brand-text-muted)] mb-6">Drop your email and we&apos;ll reach out when the right opportunity opens.</p>
-
-                    {subDone ? (
-                      <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-sm">
-                        <CheckCircle size={16} /> You&apos;re on the list — we&apos;ll be in touch!
-                      </div>
-                    ) : (
-                      <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
-                        <input
-                          type="email"
-                          required
-                          value={subEmail}
-                          onChange={e => setSubEmail(e.target.value)}
-                          placeholder="your@email.com"
-                          className="input-base flex-1"
-                        />
-                        <button
-                          type="submit"
-                          disabled={subLoading}
-                          className="btn-primary px-6 py-3 shrink-0 disabled:opacity-60"
-                        >
-                          {subLoading ? "…" : <><Send size={14} /> Notify Me</>}
-                        </button>
-                      </form>
-                    )}
-                  </div>
                 </div>
               </div>
             </ScrollReveal>
