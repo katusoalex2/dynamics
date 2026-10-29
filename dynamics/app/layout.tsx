@@ -23,9 +23,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Luna Dynamics | Engineering Africa's Next Generation",
+  title: "Luna Dynamics | Engineering Africa's Hardest Challanges.",
   description:
-    "Luna Dynamics is an African engineering, manufacturing, and technology company advancing Aerospace, Energy, Manufacturing, and Research & Innovation.",
+    "Luna Dynamics is an African engineering, manufacturing, and technology company advancing Aerospace, Energy, Manufacturing and Research & Innovation.",
 };
 
 export default function RootLayout({
