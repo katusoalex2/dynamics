@@ -100,9 +100,7 @@ export default function Footer() {
                 >
                   info.lunadynamics@gmail.com
                 </a>
-                <p className="text-xs text-[var(--color-brand-text-muted)] mt-1">
-                  Mon–Fri • 8:00 AM – 5:00 PM
-                </p>
+               
               </div>
             </div>
 
@@ -113,10 +111,10 @@ export default function Footer() {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--color-brand-text-light)] mb-1">
-                  Headquarters
+                  Location
                 </p>
                 <p className="text-sm font-semibold text-[var(--color-brand-text)]">
-                  Thika Road, Kenyatta University
+                  Thika Road
                 </p>
                 <p className="text-xs text-[var(--color-brand-text-muted)] mt-1">
                   Nairobi, Kenya
