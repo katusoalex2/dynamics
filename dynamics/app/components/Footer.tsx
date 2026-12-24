@@ -47,7 +47,7 @@ export default function Footer() {
             href="/contact"
             className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-[var(--color-brand-blue)] hover:bg-[var(--color-brand-blue-hover)] text-white font-semibold rounded-xl transition-all duration-300 gap-2 shadow-lg shadow-blue-900/20 hover:shadow-xl hover:-translate-y-0.5 text-sm sm:text-base"
           >
-            Start Conversation
+            Contact Us
             <ArrowRight size={17} />
           </Link>
           <Link
